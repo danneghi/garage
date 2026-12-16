@@ -393,6 +393,47 @@
     }
 
 
+    /* Recalls & warranty (built into the app, not stored in localStorage) */
+    .dealer-ref { margin: 0 0 22px; }
+    .dealer-ref .vin-line {
+      display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px;
+      background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--radius-sm);
+      padding: 10px 14px; margin-bottom: 10px;
+    }
+    .dealer-ref .vin-line .lbl { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+    .dealer-ref .vin { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 15px; font-weight: 650; letter-spacing: 0.03em; color: var(--text); }
+    .dealer-ref .trim { font-size: 13px; color: var(--text-dim); flex-basis: 100%; }
+    .ref-card {
+      background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--radius-sm);
+      padding: 12px 14px; margin-bottom: 10px;
+    }
+    .ref-card.open-recall { border-left: 4px solid var(--danger); }
+    .ref-card.warranty { border-left: 4px solid var(--gold); }
+    .ref-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .ref-title { font-weight: 680; font-size: 15px; letter-spacing: -0.01em; line-height: 1.35; }
+    .ref-sub { font-size: 13px; color: var(--text-dim); margin-top: 2px; }
+    .ref-card .pill { flex: none; margin-top: 1px; }
+    .ref-body { margin-top: 8px; font-size: 14px; line-height: 1.5; }
+    .ref-row { margin-top: 7px; }
+    .ref-row .k { font-weight: 650; color: var(--text); }
+    .ref-row ul { margin: 4px 0 0; padding-left: 18px; }
+    .ref-row li { margin: 2px 0; }
+    .ref-codes { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
+    details.ref-done { margin: 0; }
+    details.ref-done > summary { padding-left: 0; }
+    .done-list { list-style: none; margin: 0; padding: 0; }
+    .done-list li {
+      background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--radius-sm);
+      padding: 9px 12px; margin-bottom: 6px; font-size: 14px; line-height: 1.4;
+    }
+    .done-list .code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700; }
+    .done-list .done-meta { display: block; font-size: 12.5px; color: var(--text-dim); margin-top: 2px; }
+    .ref-source { font-size: 12.5px; color: var(--text-dim); margin: 6px 2px 0; }
+    .recall-flag {
+      display: inline-block; margin-top: 8px; font-size: 12px; font-weight: 650;
+      background: var(--danger-bg); color: var(--danger); border-radius: 999px; padding: 3px 9px;
+    }
+
     .specs { margin: -4px 0 18px; }
     .specs .lbl {
       font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
@@ -1862,6 +1903,100 @@
 };
   SEED.cars.forEach(function (c) { c.parts = (SEED_PARTS[c.id] || []).slice(); });
 
+  // Reference info shown on a car's page for dealer visits. It lives in the app
+  // code (not in localStorage), so it appears for everyone on the next load
+  // without touching saved services, parts, notes, or specs.
+  const CAR_REFERENCE = {
+    "car-tundra": {
+      vin: "5TFPC5DB8PX014650",
+      trim: "2023 Tundra Hybrid CrewMax Limited",
+      openRecalls: [
+        {
+          code: "RP0 (XP0)",
+          title: "Hybrid V35A Engine Crankshaft Bearing (Interim Notice)",
+          status: "Open · Interim",
+          meta: "Transport Canada #2026-619 · dated Dec 15, 2026",
+          rows: [
+            ["Status", "Open / Interim. The remedy is not available yet, and no immediate action is required now. Toyota plans to notify owners by mid-February 2027."],
+            ["Details", "Machining debris from engine manufacturing can damage the crankshaft main bearings, which can lead to an engine stall or reduced motive power."],
+            ["Background", "This extends the earlier RH0 and RL0 3.4L twin-turbo V6 engine debris recalls to 2022–2024 Tundra Hybrids."]
+          ]
+        }
+      ],
+      programs: [
+        {
+          title: "Warranty Enhancement Program — Turbocharger Corrosion",
+          status: "Not a recall",
+          meta: "Toyota Canada email · Dec 16, 2026",
+          rows: [
+            ["Type", "Not a recall and not a safety defect."],
+            ["Issue", "Corrosion of the turbocharger wastegate bushing and pin (certain 2022–2025 Tundra and Tundra Hybrid vehicles)."],
+            ["Symptoms & codes", "Check-engine light after startup, possible loss of acceleration. DTCs <span class=\"ref-codes\">P25B372, P25B473, P25B572</span> and/or <span class=\"ref-codes\">P25B673</span>."],
+            ["Coverage", "Free replacement with new improved turbochargers for 10 years from the date of first use, unlimited mileage. Transfers to new owners; salvaged or written-off vehicles are excluded."],
+            ["Condition", "If the truck is eligible for Safety Recall RH0 or RL0, that recall must be completed first."],
+            ["Action", "No action needed unless symptoms appear (keep the Dec 16, 2026 Toyota Canada email). If symptoms occur, book a dealer diagnosis; a diagnostic fee may apply if the issue is not covered. Reimbursement is available through a dealer if you previously paid out of pocket for this repair."]
+          ],
+          html: true
+        }
+      ],
+      completed: [
+        ["RE8", "Combination Meter ECU Software Update", "TC #2023-084 · Feb 22, 2023"],
+        ["XE9", "Tonneau Cover May Come Off While Driving", "TC #2023-112 · Mar 3, 2023"],
+        ["RF5", "Fuel Tube, Increased Risk of Fire", "TC #2023-445 · Aug 10, 2023"],
+        ["XF5", "Interim Remedy to RF5, Fuel Tube", "TC #2023-445 · Aug 10, 2023"],
+        ["RG3", "Transmission Control Computer Software Update", "TC #2024-109 · Feb 21, 2024"],
+        ["RK0", "Reverse Lights May Become Inoperable", "TC #2025-263 · May 15, 2025"],
+        ["RK7", "Rearview Image May Not Display", "TC #2025-522 · Oct 1, 2025"]
+      ],
+      source: "Recalls verified on the Toyota Canada recall lookup, Dec 16, 2026."
+    }
+  };
+
+  function refCard(item, cls, pillCls) {
+    const rows = item.rows.map(function (r) {
+      return '<div class="ref-row"><span class="k">' + esc(r[0]) + ':</span> ' + (item.html ? r[1] : esc(r[1])) + "</div>";
+    }).join("");
+    return '<div class="ref-card ' + cls + '">' +
+      '<div class="ref-head"><div><div class="ref-title">' + esc(item.code ? item.code + " — " + item.title : item.title) + "</div>" +
+      '<div class="ref-sub">' + esc(item.meta) + "</div></div>" +
+      '<span class="pill ' + pillCls + '">' + esc(item.status) + "</span></div>" +
+      '<div class="ref-body">' + rows + "</div></div>";
+  }
+
+  function renderCarReference(car) {
+    const ref = CAR_REFERENCE[car.id];
+    if (!ref) return "";
+    const open = ref.openRecalls || [];
+    const progs = ref.programs || [];
+    const done = ref.completed || [];
+    let html = '<section class="dealer-ref" aria-label="Recalls and warranty">';
+    html += '<div class="section-head"><h2>Recalls &amp; warranty</h2>' +
+      (open.length ? '<span class="count">' + open.length + " open</span>" : "") + "</div>";
+    if (ref.vin) {
+      html += '<div class="vin-line"><span class="lbl">VIN</span><span class="vin">' + esc(ref.vin) + "</span>" +
+        (ref.trim ? '<span class="trim">' + esc(ref.trim) + "</span>" : "") + "</div>";
+    }
+    open.forEach(function (r) { html += refCard(r, "open-recall", "due"); });
+    progs.forEach(function (r) { html += refCard(r, "warranty", "warn"); });
+    if (done.length) {
+      html += '<details class="year-group ref-done"><summary class="year-head"><span class="yr">Completed safety recalls</span> · ' +
+        done.length + ICONS.chevron + "</summary>" +
+        '<ul class="done-list">' + done.map(function (d) {
+          return '<li><span class="code">' + esc(d[0]) + "</span> — " + esc(d[1]) +
+            '<span class="done-meta">' + esc(d[2]) + " · Completed</span></li>";
+        }).join("") + "</ul></details>";
+    }
+    if (ref.source) html += '<p class="ref-source">' + esc(ref.source) + "</p>";
+    html += "</section>";
+    return html;
+  }
+
+  function openRecallBadge(car) {
+    const ref = CAR_REFERENCE[car.id];
+    const n = ref && ref.openRecalls ? ref.openRecalls.length : 0;
+    return n ? '<div class="recall-flag">' + n + " open safety recall" + (n === 1 ? "" : "s") + "</div>" : "";
+  }
+
   let db = null;
   let menuOpen = false;
   let confirmState = null;
@@ -2234,7 +2369,7 @@
           '<div class="row-line"><span class="lbl">Last service</span><span class="val">' + lastLine + '</span></div>' +
           '<div class="row-line"><span class="lbl">Odometer</span><span class="val">' + esc(fmtOdo(s.lastKm, s.lastUnit)) + '</span></div>' +
           '<div class="row-line"><span class="lbl">Next oil change</span><span class="val">' + dueLine + '</span></div>' +
-          '</div>' + warn +
+          '</div>' + warn + openRecallBadge(car) +
           '</button>';
       }).join("") + "</div>";
     }
@@ -2345,6 +2480,7 @@
       '<div class="hint">' + esc(dueHint) + (remain ? " · " + remain : "") + "</div></div>" +
       "</div>" +
       specs + notes +
+      renderCarReference(car) +
       (oilServices.length
         ? '<div class="section-head"><h2>Oil changes</h2><span class="count">' + oilServices.length + "</span></div>" + oilHistory
         : oilHistory) +

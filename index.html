@@ -328,6 +328,8 @@
       background: var(--hairline); margin: 4px auto 12px;
     }
     .sheet h2 { font-size: 22px; margin-bottom: 14px; }
+    .sheet-title-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .sheet-title-row h2 { margin-bottom: 0; }
     .modal h2 { font-size: 18px; margin-bottom: 8px; }
     .modal p { color: var(--text-dim); font-size: 15px; margin-bottom: 18px; }
 
@@ -451,6 +453,97 @@
     @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
     @keyframes rise { from { transform: translateY(16px); opacity: 0; } to { transform: none; opacity: 1; } }
 
+
+    /* Search */
+    .search-btn { color: var(--gold); }
+    .search-overlay {
+      position: fixed; inset: 0; z-index: 90;
+      background: var(--bg);
+      display: flex; flex-direction: column;
+      animation: fadein .15s ease;
+    }
+    .search-overlay[hidden] { display: none; }
+    .search-head {
+      display: flex; align-items: center; gap: 8px;
+      padding: calc(var(--safe-t) + 10px) calc(12px + var(--safe-r)) 10px calc(12px + var(--safe-l));
+      border-bottom: 1px solid var(--hairline);
+      background: var(--bg);
+    }
+    .search-field { position: relative; flex: 1; min-width: 0; }
+    .search-field .mag {
+      position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+      width: 18px; height: 18px; color: var(--text-dim); pointer-events: none;
+    }
+    .search-field input {
+      width: 100%; min-height: 46px;
+      font-size: 17px;
+      padding: 10px 44px 10px 38px;
+      border-radius: 14px;
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      color: var(--text);
+      outline: none;
+      -webkit-appearance: none; appearance: none;
+    }
+    .search-field input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px var(--warn-bg); }
+    .search-field input::-webkit-search-cancel-button { -webkit-appearance: none; display: none; }
+    .search-clear {
+      position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
+      width: 40px; height: 40px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      color: var(--text-dim); font-size: 24px; line-height: 1;
+    }
+    .search-clear[hidden] { display: none; }
+    .search-cancel {
+      min-height: 44px; padding: 0 6px;
+      color: var(--gold); font-weight: 620; font-size: 16px; flex-shrink: 0;
+    }
+    .search-body {
+      flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch;
+      padding: 14px calc(14px + var(--safe-r)) calc(24px + var(--safe-b)) calc(14px + var(--safe-l));
+      max-width: 600px; width: 100%; margin: 0 auto;
+    }
+    .search-label {
+      font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--text-dim); font-weight: 600; margin: 2px 2px 10px;
+    }
+    .search-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .search-chip {
+      min-height: 42px; padding: 8px 16px; border-radius: 22px;
+      background: var(--surface); border: 1px solid var(--hairline);
+      font-size: 15px; font-weight: 600; color: var(--text);
+    }
+    .search-chip:active { background: var(--surface-2); }
+    .search-count { font-size: 13px; color: var(--text-dim); margin: 0 2px 10px; }
+    .search-list { display: flex; flex-direction: column; gap: 8px; }
+    .search-hit {
+      display: block; width: 100%; text-align: left;
+      background: var(--surface); border: 1px solid var(--hairline);
+      border-radius: var(--radius-sm); padding: 12px 14px; color: inherit;
+    }
+    .search-hit:active { background: var(--surface-2); }
+    .search-hit .hit-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 3px; }
+    .search-hit .hit-car { font-size: 12px; color: var(--gold); font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .search-hit .hit-badge {
+      flex-shrink: 0; font-size: 11px; font-weight: 650; padding: 2px 8px; border-radius: 999px;
+      background: var(--surface-2); color: var(--text-dim); letter-spacing: 0.02em;
+    }
+    .search-hit .hit-badge.recall { background: var(--danger-bg); color: var(--danger); }
+    .search-hit .hit-badge.warranty { background: var(--warn-bg); color: var(--gold); }
+    .search-hit .hit-badge.part { background: var(--ok-bg); color: var(--ok); }
+    .search-hit .hit-title { font-weight: 640; font-size: 16px; line-height: 1.3; }
+    .search-hit .hit-detail { font-size: 13px; color: var(--text-dim); margin-top: 3px; overflow-wrap: anywhere; }
+    .search-hit mark { background: var(--warn-bg); color: inherit; border-radius: 3px; padding: 0 1px; }
+    .search-empty { text-align: center; color: var(--text-dim); padding: 36px 16px; font-size: 15px; }
+    .search-empty strong { display: block; color: var(--text); font-size: 17px; margin-bottom: 6px; }
+    body.search-open { overflow: hidden; }
+    .search-target {
+      outline: 3px solid var(--gold) !important;
+      outline-offset: 2px;
+      animation: searchpulse 1.2s ease 2;
+    }
+    @keyframes searchpulse { 0%, 100% { outline-color: var(--gold); } 50% { outline-color: transparent; } }
+
     @media (prefers-reduced-motion: reduce) {
       * { animation: none !important; transition: none !important; }
     }
@@ -494,6 +587,7 @@
     moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 14.5A8.5 8.5 0 1 1 9.5 3 7 7 0 0 0 21 14.5z"/></svg>',
     dots: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="6" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="18" cy="12" r="1.7"/></svg>',
     close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+    search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>',
     chevron: '<svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'
   };
 
@@ -1952,11 +2046,11 @@
     }
   };
 
-  function refCard(item, cls, pillCls) {
+  function refCard(item, cls, pillCls, anchor) {
     const rows = item.rows.map(function (r) {
       return '<div class="ref-row"><span class="k">' + esc(r[0]) + ':</span> ' + (item.html ? r[1] : esc(r[1])) + "</div>";
     }).join("");
-    return '<div class="ref-card ' + cls + '">' +
+    return '<div class="ref-card ' + cls + '"' + (anchor ? ' data-search-ref="' + esc(anchor) + '"' : "") + '>' +
       '<div class="ref-head"><div><div class="ref-title">' + esc(item.code ? item.code + " — " + item.title : item.title) + "</div>" +
       '<div class="ref-sub">' + esc(item.meta) + "</div></div>" +
       '<span class="pill ' + pillCls + '">' + esc(item.status) + "</span></div>" +
@@ -1973,16 +2067,16 @@
     html += '<div class="section-head"><h2>Recalls &amp; warranty</h2>' +
       (open.length ? '<span class="count">' + open.length + " open</span>" : "") + "</div>";
     if (ref.vin) {
-      html += '<div class="vin-line"><span class="lbl">VIN</span><span class="vin">' + esc(ref.vin) + "</span>" +
+      html += '<div class="vin-line" data-search-vin="1"><span class="lbl">VIN</span><span class="vin">' + esc(ref.vin) + "</span>" +
         (ref.trim ? '<span class="trim">' + esc(ref.trim) + "</span>" : "") + "</div>";
     }
-    open.forEach(function (r) { html += refCard(r, "open-recall", "due"); });
-    progs.forEach(function (r) { html += refCard(r, "warranty", "warn"); });
+    open.forEach(function (r, i) { html += refCard(r, "open-recall", "due", "open-" + i); });
+    progs.forEach(function (r, i) { html += refCard(r, "warranty", "warn", "prog-" + i); });
     if (done.length) {
       html += '<details class="year-group ref-done"><summary class="year-head"><span class="yr">Completed safety recalls</span> · ' +
         done.length + ICONS.chevron + "</summary>" +
-        '<ul class="done-list">' + done.map(function (d) {
-          return '<li><span class="code">' + esc(d[0]) + "</span> — " + esc(d[1]) +
+        '<ul class="done-list">' + done.map(function (d, i) {
+          return '<li data-search-ref="done-' + i + '"><span class="code">' + esc(d[0]) + "</span> — " + esc(d[1]) +
             '<span class="done-meta">' + esc(d[2]) + " · Completed</span></li>";
         }).join("") + "</ul></details>";
     }
@@ -2214,7 +2308,7 @@
         ? '<div class="warn">' + esc(svc.notes) + "</div>"
         : '<div class="notes">' + esc(svc.notes) + "</div>")
       : "";
-    return '<button class="service-row" type="button" data-action="open-service" data-car="' + esc(car.id) + '" data-id="' + esc(svc.id) + '">' +
+    return '<button class="service-row" type="button" data-action="open-service" data-car="' + esc(car.id) + '" data-id="' + esc(svc.id) + '" data-search-svc="' + esc(svc.id) + '">' +
       '<div class="title">' + esc(svc.type) + "</div>" +
       '<div class="meta">' + esc(bits.join(" · ")) + "</div>" +
       note +
@@ -2382,6 +2476,7 @@
       '<header class="topbar">' +
       '<div class="brand-block"><div class="eyebrow">Service log</div><h1>Garage</h1></div>' +
       '<div class="actions">' +
+      searchButton() +
       iconBtn("toggle-theme", themeIcon, themeLabel) +
       iconBtn("open-menu", ICONS.dots, "More options") +
       "</div></header>" +
@@ -2389,6 +2484,7 @@
       '<div class="fab-wrap"><button class="btn btn-primary" type="button" data-action="add-car">' + ICONS.plus + " Add a car</button></div>" +
       tip +
       '<p class="footer-note">Saved on this device · kilometres or miles, as recorded · oil interval defaults to 8,000 km</p>' +
+      '<p class="footer-note" style="margin-top:6px">Garage v' + APP_VERSION + '</p>' +
       (menuOpen ? renderMenu() : "") +
       "</div>";
   }
@@ -2415,10 +2511,10 @@
     const msg = outOfOrderMessage(car);
     const warn = msg ? '<div class="alert-note" style="margin:0 0 14px">' + esc(msg) + "</div>" : "";
     const specs = (car.specs && String(car.specs).trim())
-      ? '<div class="panel specs"><div class="lbl">Specs</div><div class="specs-body">' + esc(car.specs) + "</div></div>"
+      ? '<div class="panel specs" data-search-specs="1"><div class="lbl">Specs</div><div class="specs-body">' + esc(car.specs) + "</div></div>"
       : "";
     const notes = (car.notes && String(car.notes).trim())
-      ? '<p class="car-notes">' + esc(car.notes) + "</p>"
+      ? '<p class="car-notes" data-search-notes="1">' + esc(car.notes) + "</p>"
       : "";
     const oilServices = services.filter(isOil);
     const otherServices = services.filter(function (svc) { return !isOil(svc); });
@@ -2455,7 +2551,7 @@
           if (pt.store) bits.push(pt.store);
           if (pt.order) bits.push("Order " + pt.order);
           const note = pt.notes ? '<div class="notes">' + esc(pt.notes) + "</div>" : "";
-          return '<button class="service-row" type="button" data-action="open-part" data-car="' + esc(car.id) + '" data-id="' + esc(pt.id) + '">' +
+          return '<button class="service-row" type="button" data-action="open-part" data-car="' + esc(car.id) + '" data-id="' + esc(pt.id) + '" data-search-part="' + esc(pt.id) + '">' +
             '<div class="part-head"><div class="title">' + esc(pt.name) + '</div><div class="price">' + esc(fmtPrice(pt.price, pt.currency)) + "</div></div>" +
             '<div class="meta">' + esc(bits.join(" · ")) + "</div>" +
             note +
@@ -2466,7 +2562,7 @@
     return '<div class="page has-fab">' +
       '<header class="topbar">' +
       '<button class="back-label" type="button" data-action="home">' + ICONS.back + " Garage</button>" +
-      '<div class="actions">' + iconBtn("edit-car", '<span style="font-size:13px;font-weight:700">Edit</span>', "Edit car", ' data-id="' + esc(car.id) + '" style="width:auto;padding:0 14px;border-radius:22px;font-variant:none"') + "</div>" +
+      '<div class="actions">' + searchButton() + iconBtn("edit-car", '<span style="font-size:13px;font-weight:700">Edit</span>', "Edit car", ' data-id="' + esc(car.id) + '" style="width:auto;padding:0 14px;border-radius:22px;font-variant:none"') + "</div>" +
       "</header>" +
       "<h1 style=\"font-size:26px;margin:4px 0 16px\">" + esc(car.name) + "</h1>" +
       warn +
@@ -2495,7 +2591,7 @@
   }
 
   function renderMissing() {
-    return '<div class="page"><header class="topbar"><button class="back-label" type="button" data-action="home">' + ICONS.back + ' Garage</button></header>' +
+    return '<div class="page"><header class="topbar"><button class="back-label" type="button" data-action="home">' + ICONS.back + ' Garage</button><div class="actions" style="margin-left:auto">' + searchButton() + '</div></header>' +
       '<div class="empty"><strong>Car not found</strong>It may have been deleted.</div></div>';
   }
 
@@ -2552,7 +2648,7 @@
     );
     return '<div class="sheet-backdrop" data-go="' + esc(back) + '">' +
       '<form class="sheet" data-form="oil" data-stop="1">' +
-      '<div class="grab"></div><h2>Add oil change</h2>' +
+      '<div class="grab"></div><div class="sheet-title-row"><h2>Add oil change</h2>' + searchButton() + '</div>' +
       '<div class="form-stack">' +
       '<label class="field">Vehicle<select name="carId" required>' + options.join("") + "</select></label>" +
       field("date", "Date", 'type="date" required', todayISO()) +
@@ -2598,7 +2694,7 @@
     const back = car ? "#/car/" + car.id : "#/";
     return '<div class="sheet-backdrop" data-go="' + esc(back) + '">' +
       '<form class="sheet" data-form="car" data-id="' + esc(car ? car.id : "") + '" data-stop="1">' +
-      '<div class="grab"></div><h2>' + title + "</h2>" +
+      '<div class="grab"></div><div class="sheet-title-row"><h2>' + title + "</h2>" + searchButton() + "</div>" +
       '<div class="form-stack">' +
       field("name", "Name", 'type="text" required placeholder="2023 Toyota Tundra" autocomplete="off"', name) +
       field("oilIntervalKm", "Oil-change interval (km)", 'type="number" required min="1000" step="100" inputmode="numeric"', interval) +
@@ -2631,7 +2727,7 @@
     return renderCar(carId) +
       '<div class="sheet-backdrop" data-go="' + esc(back) + '">' +
       '<form class="sheet" data-form="service" data-car="' + esc(car.id) + '" data-id="' + esc(svc ? svc.id : "") + '" data-stop="1">' +
-      '<div class="grab"></div><h2>' + title + "</h2>" +
+      '<div class="grab"></div><div class="sheet-title-row"><h2>' + title + "</h2>" + searchButton() + "</div>" +
       '<div class="form-stack">' +
       field("date", "Date", 'type="date"', date) +
       field("type", "Service type", 'type="text" required list="service-types" placeholder="Oil Change" autocomplete="off"', type) +
@@ -2661,7 +2757,7 @@
     return renderCar(carId) +
       '<div class="sheet-backdrop" data-go="' + esc(back) + '">' +
       '<form class="sheet" data-form="part" data-car="' + esc(car.id) + '" data-id="' + esc(pt ? pt.id : "") + '" data-stop="1">' +
-      '<div class="grab"></div><h2>' + title + "</h2>" +
+      '<div class="grab"></div><div class="sheet-title-row"><h2>' + title + "</h2>" + searchButton() + "</div>" +
       '<div class="form-stack">' +
       field("date", "Date", 'type="date"', v("date", todayISO())) +
       field("name", "Part", 'type="text" required placeholder="Oil filter" autocomplete="off"', v("name", "")) +
@@ -2991,7 +3087,8 @@
     if (el.closest("[data-stop]") && el.getAttribute("data-action") === "close-menu") return;
     const action = el.getAttribute("data-action");
     const id = el.getAttribute("data-id");
-    if (action === "open-car") go("#/car/" + id);
+    if (action === "open-search") openSearch();
+    else if (action === "open-car") go("#/car/" + id);
     else if (action === "home") go("#/");
     else if (action === "nav") go(el.getAttribute("data-href") || "#/");
     else if (action === "add-car") go("#/car/new");
@@ -3038,10 +3135,374 @@
     if (file) importBackup(file);
   });
 
-  window.addEventListener("hashchange", function () { menuOpen = false; render(); });
+  window.addEventListener("hashchange", function () { menuOpen = false; render(); revealPendingTarget(); });
   window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function () {
     if ((localStorage.getItem(THEME_KEY) || "system") === "system") render();
   });
+
+
+  // ---------- Search ----------
+  const APP_VERSION = "1.1";
+  const SEARCH_CHIPS = [
+    { label: "Oil", q: "oil" },
+    { label: "Filters", q: "filter" },
+    { label: "Brakes", q: "brake" },
+    { label: "Tires", q: "tire" },
+    { label: "Parts", q: "part" },
+    { label: "Recalls", q: "recall" },
+    { label: "Warranty", q: "warranty" },
+    { label: "VIN", q: "vin" }
+  ];
+  let searchOpen = false;
+  let searchQuery = "";
+  let searchHits = [];
+  let pendingTarget = null;
+  let searchReturnFocus = null;
+
+  function searchRoot() {
+    let root = document.getElementById("search-root");
+    if (!root) {
+      root = document.createElement("div");
+      root.id = "search-root";
+      document.body.appendChild(root);
+    }
+    return root;
+  }
+
+  function stripTags(s) {
+    return String(s == null ? "" : s).replace(/<[^>]*>/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+  }
+
+  function normText(s) {
+    return stripTags(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  }
+
+  function searchTokens(q) {
+    return normText(q).split(/\s+/).filter(Boolean);
+  }
+
+  function tokenVariants(t) {
+    const v = [t];
+    if (t.length > 3 && /s$/.test(t) && !/ss$/.test(t)) v.push(t.slice(0, -1));
+    return v;
+  }
+
+  function textHasToken(text, t) {
+    return tokenVariants(t).some(function (x) { return text.indexOf(x) !== -1; });
+  }
+
+  function snippetAround(text, tokens) {
+    const s = stripTags(text).replace(/\s+/g, " ").trim();
+    if (!s) return "";
+    const low = normText(s);
+    let at = -1;
+    tokens.forEach(function (t) {
+      tokenVariants(t).forEach(function (x) {
+        const i = low.indexOf(x);
+        if (i !== -1 && (at === -1 || i < at)) at = i;
+      });
+    });
+    if (s.length <= 110) return s;
+    let start = at > 40 ? at - 40 : 0;
+    let out = s.slice(start, start + 110);
+    if (start > 0) out = "…" + out;
+    if (start + 110 < s.length) out += "…";
+    return out;
+  }
+
+  function buildSearchIndex() {
+    const items = [];
+    (db.cars || []).forEach(function (car) {
+      const ref = CAR_REFERENCE[car.id] || {};
+      const carName = car.name || "Vehicle";
+      const vinBits = [car.vin, ref.vin].filter(Boolean).join(" ");
+      const trim = car.trim || ref.trim || "";
+      items.push({
+        kind: "car", carId: car.id, car: carName, title: carName, badge: "Vehicle", badgeCls: "",
+        detail: [trim, vinBits ? "VIN " + vinBits : ""].filter(Boolean).join(" · ") || ((car.services || []).length + " services logged"),
+        text: [carName, trim, vinBits, vinBits ? "vin" : "", car.specs, car.notes, "vehicle car"].join(" ")
+      });
+      if (car.specs && String(car.specs).trim()) {
+        items.push({
+          kind: "specs", carId: car.id, car: carName, title: "Specs", badge: "Specs", badgeCls: "",
+          detail: stripTags(car.specs).replace(/\s+/g, " ").trim(), snippetSrc: car.specs,
+          text: ["specs", car.specs, carName].join(" ")
+        });
+      }
+      if (car.notes && String(car.notes).trim()) {
+        items.push({
+          kind: "notes", carId: car.id, car: carName, title: "Notes", badge: "Notes", badgeCls: "",
+          detail: stripTags(car.notes).replace(/\s+/g, " ").trim(), snippetSrc: car.notes,
+          text: ["notes", car.notes, carName].join(" ")
+        });
+      }
+      if (ref.vin || ref.trim) {
+        items.push({
+          kind: "vin", carId: car.id, car: carName, title: ref.trim || "VIN", badge: "VIN", badgeCls: "",
+          detail: ref.vin ? "VIN " + ref.vin : "",
+          text: ["vin trim", ref.vin, ref.trim, carName].join(" ")
+        });
+      }
+      (car.services || []).forEach(function (svc) {
+        const bits = [fmtDate(svc.date)];
+        if (hasOdo(svc)) bits.push(fmtOdo(svc.km, svcUnit(svc)));
+        if (svc.shop) bits.push(svc.shop);
+        if (svc.cost !== null && svc.cost !== undefined && svc.cost !== "") bits.push(fmtMoney(svc.cost));
+        if (svc.notes) bits.push(svc.notes);
+        items.push({
+          kind: "service", carId: car.id, id: svc.id, car: carName,
+          title: svc.type || "Service", badge: isOil(svc) ? "Oil change" : "Service", badgeCls: "",
+          detail: bits.filter(Boolean).join(" · "), snippetSrc: bits.join(" · "),
+          text: ["service maintenance", isOil(svc) ? "oil change" : "", svc.type, svc.date, fmtDate(svc.date), svc.km, hasOdo(svc) ? fmtOdo(svc.km, svcUnit(svc)) : "", svc.unit, svc.shop, svc.notes, svc.cost, carName].join(" ")
+        });
+      });
+      (car.parts || []).forEach(function (pt) {
+        const bits = [fmtDate(pt.date)];
+        if (pt.partNumber) bits.push("#" + pt.partNumber);
+        if (pt.store) bits.push(pt.store);
+        if (pt.order) bits.push("Order " + pt.order);
+        if (pt.price !== null && pt.price !== undefined && pt.price !== "") bits.push(fmtPrice(pt.price, pt.currency));
+        if (pt.notes) bits.push(pt.notes);
+        items.push({
+          kind: "part", carId: car.id, id: pt.id, car: carName,
+          title: pt.name || "Part", badge: "Part", badgeCls: "part",
+          detail: bits.filter(Boolean).join(" · "), snippetSrc: bits.join(" · "),
+          text: ["part parts bought", pt.name, pt.partNumber, pt.date, fmtDate(pt.date), pt.store, pt.order, pt.notes, pt.price, pt.currency, pt.qty, carName].join(" ")
+        });
+      });
+      (ref.openRecalls || []).forEach(function (r, i) {
+        const rows = (r.rows || []).map(function (x) { return x[0] + ": " + x[1]; }).join(" ");
+        items.push({
+          kind: "recall", carId: car.id, anchor: "open-" + i, car: carName,
+          title: (r.code ? r.code + " — " : "") + (r.title || "Recall"), badge: "Recall · Open", badgeCls: "recall",
+          detail: [r.status, r.meta].filter(Boolean).join(" · "), snippetSrc: [r.status, r.meta, rows].join(" · "),
+          text: ["recall recalls safety open", r.code, r.title, r.status, r.meta, rows, carName].join(" ")
+        });
+      });
+      (ref.programs || []).forEach(function (r, i) {
+        const rows = (r.rows || []).map(function (x) { return x[0] + ": " + x[1]; }).join(" ");
+        items.push({
+          kind: "recall", carId: car.id, anchor: "prog-" + i, car: carName,
+          title: r.title || "Warranty program", badge: "Warranty", badgeCls: "warranty",
+          detail: [r.status, r.meta].filter(Boolean).join(" · "), snippetSrc: [r.status, r.meta, rows].join(" · "),
+          text: ["warranty program recalls", r.title, r.status, r.meta, rows, carName].join(" ")
+        });
+      });
+      (ref.completed || []).forEach(function (d, i) {
+        items.push({
+          kind: "recall", carId: car.id, anchor: "done-" + i, car: carName,
+          title: (d[0] ? d[0] + " — " : "") + (d[1] || "Recall"), badge: "Recall · Completed", badgeCls: "",
+          detail: [d[2], "Completed"].filter(Boolean).join(" · "),
+          text: ["recall recalls safety completed", d[0], d[1], d[2], carName].join(" ")
+        });
+      });
+    });
+    items.forEach(function (it) { it.norm = normText(it.text); it.normTitle = normText(it.title); });
+    return items;
+  }
+
+  function runSearch(q) {
+    const tokens = searchTokens(q);
+    if (!tokens.length) return [];
+    const phrase = normText(q).trim();
+    const kindOrder = { car: 0, vin: 1, recall: 2, specs: 3, notes: 4, part: 5, service: 6 };
+    return buildSearchIndex().filter(function (it) {
+      return tokens.every(function (t) { return textHasToken(it.norm, t); });
+    }).map(function (it) {
+      let score = kindOrder[it.kind] || 9;
+      if (it.normTitle.indexOf(phrase) !== -1) score -= 20;
+      else if (tokens.every(function (t) { return textHasToken(it.normTitle, t); })) score -= 10;
+      it.score = score;
+      it.snippet = it.snippetSrc ? snippetAround(it.snippetSrc, tokens) : it.detail;
+      return it;
+    }).sort(function (a, b) { return a.score - b.score; });
+  }
+
+  function highlightMatch(text, tokens) {
+    const s = String(text == null ? "" : text);
+    if (!tokens.length) return esc(s);
+    const low = normText(s);
+    if (low.length !== s.length) return esc(s);
+    const ranges = [];
+    tokens.forEach(function (t) {
+      tokenVariants(t).forEach(function (x) {
+        let i = low.indexOf(x);
+        while (i !== -1) { ranges.push([i, i + x.length]); i = low.indexOf(x, i + x.length); }
+      });
+    });
+    if (!ranges.length) return esc(s);
+    ranges.sort(function (a, b) { return a[0] - b[0]; });
+    let out = "", pos = 0;
+    ranges.forEach(function (r) {
+      if (r[0] < pos) { pos = Math.max(pos, r[1]); out += esc(s.slice(Math.max(r[0], pos - (r[1] - r[0])), r[1])); return; }
+      out += esc(s.slice(pos, r[0])) + "<mark>" + esc(s.slice(r[0], r[1])) + "</mark>";
+      pos = r[1];
+    });
+    return out + esc(s.slice(pos));
+  }
+
+  function renderSearchResults() {
+    const box = document.getElementById("search-results");
+    if (!box) return;
+    const q = searchQuery.trim();
+    const clear = document.getElementById("search-clear");
+    if (clear) clear.hidden = !searchQuery;
+    if (!q) {
+      searchHits = [];
+      const cars = (db.cars || []).length;
+      box.innerHTML = '<div class="search-label">Quick searches</div>' +
+        '<div class="search-chips">' + SEARCH_CHIPS.map(function (c) {
+          return '<button type="button" class="search-chip" data-chip="' + esc(c.q) + '">' + esc(c.label) + "</button>";
+        }).join("") + "</div>" +
+        '<div class="search-label">Vehicles</div>' +
+        '<div class="search-list">' + (db.cars || []).map(function (car, i) {
+          return '<button type="button" class="search-hit" data-hit="car:' + esc(car.id) + '">' +
+            '<div class="hit-top"><span class="hit-car">' + esc(car.name) + '</span><span class="hit-badge">Vehicle</span></div>' +
+            '<div class="hit-detail">' + esc((car.services || []).length + " services · " + (car.parts || []).length + " parts") + "</div></button>";
+        }).join("") + "</div>" +
+        (cars ? "" : '<div class="search-empty"><strong>No cars yet</strong></div>');
+      return;
+    }
+    const tokens = searchTokens(q);
+    searchHits = runSearch(q);
+    if (!searchHits.length) {
+      box.innerHTML = '<div class="search-empty"><strong>No matches for “' + esc(q) + '”</strong>Try a part number, shop, service type, VIN, or a shorter word.</div>';
+      return;
+    }
+    const max = 150;
+    const shown = searchHits.slice(0, max);
+    box.innerHTML = '<div class="search-count">' + searchHits.length + (searchHits.length === 1 ? " result" : " results") + (searchHits.length > max ? " · showing first " + max : "") + "</div>" +
+      '<div class="search-list">' + shown.map(function (h, i) {
+        const detail = h.snippet || h.detail || "";
+        return '<button type="button" class="search-hit" data-hit="' + i + '">' +
+          '<div class="hit-top"><span class="hit-car">' + highlightMatch(h.car, tokens) + '</span><span class="hit-badge ' + h.badgeCls + '">' + esc(h.badge) + "</span></div>" +
+          '<div class="hit-title">' + highlightMatch(h.title, tokens) + "</div>" +
+          (detail ? '<div class="hit-detail">' + highlightMatch(detail, tokens) + "</div>" : "") +
+          "</button>";
+      }).join("") + "</div>";
+  }
+
+  function renderSearchOverlay() {
+    const root = searchRoot();
+    if (!searchOpen) {
+      root.innerHTML = "";
+      document.body.classList.remove("search-open");
+      return;
+    }
+    document.body.classList.add("search-open");
+    root.innerHTML = '<div class="search-overlay" role="dialog" aria-modal="true" aria-label="Search Garage">' +
+      '<div class="search-head">' +
+      '<div class="search-field">' + ICONS.search.replace("<svg", '<svg class="mag"') +
+      '<input id="search-input" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="Search Garage…" aria-label="Search" value="' + esc(searchQuery) + '">' +
+      '<button type="button" class="search-clear" id="search-clear" aria-label="Clear search"' + (searchQuery ? "" : " hidden") + ">×</button>" +
+      "</div>" +
+      '<button type="button" class="search-cancel" id="search-cancel">Cancel</button>' +
+      "</div>" +
+      '<div class="search-body" id="search-results"></div>' +
+      "</div>";
+    renderSearchResults();
+    const input = document.getElementById("search-input");
+    input.addEventListener("input", function () {
+      searchQuery = input.value;
+      renderSearchResults();
+    });
+    input.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { e.preventDefault(); input.blur(); }
+    });
+    try { input.focus({ preventScroll: true }); } catch (e) { input.focus(); }
+  }
+
+  function openSearch() {
+    searchReturnFocus = document.activeElement;
+    menuOpen = false;
+    searchOpen = true;
+    renderSearchOverlay();
+  }
+
+  function closeSearch() {
+    if (!searchOpen) return;
+    searchOpen = false;
+    renderSearchOverlay();
+  }
+
+  function findTargetEl(t) {
+    const app = document.getElementById("app");
+    if (t.kind === "service") return app.querySelector('[data-search-svc="' + cssEscape(t.id) + '"]');
+    if (t.kind === "part") return app.querySelector('[data-search-part="' + cssEscape(t.id) + '"]');
+    if (t.kind === "recall") return app.querySelector('[data-search-ref="' + cssEscape(t.anchor) + '"]');
+    if (t.kind === "specs") return app.querySelector("[data-search-specs]") || app.querySelector("h1");
+    if (t.kind === "notes") return app.querySelector("[data-search-notes]") || app.querySelector("h1");
+    if (t.kind === "vin") return app.querySelector("[data-search-vin]") || app.querySelector("h1");
+    return null;
+  }
+
+  function cssEscape(s) {
+    return String(s == null ? "" : s).replace(/["\\]/g, "\\$&");
+  }
+
+  function revealPendingTarget() {
+    const t = pendingTarget;
+    if (!t) return;
+    pendingTarget = null;
+    const r = route();
+    if (r.name !== "car" || r.carId !== t.carId) return;
+    if (t.kind === "car") { window.scrollTo(0, 0); return; }
+    const el = findTargetEl(t);
+    if (!el) return;
+    let d = el.closest("details");
+    while (d) { d.open = true; d = d.parentElement ? d.parentElement.closest("details") : null; }
+    el.classList.add("search-target");
+    try { el.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) { el.scrollIntoView(); }
+    setTimeout(function () { el.classList.remove("search-target"); }, 3200);
+  }
+
+  function openSearchHit(hit) {
+    closeSearch();
+    pendingTarget = hit;
+    const hash = "#/car/" + hit.carId;
+    if ((location.hash || "#/") === hash) {
+      render();
+      revealPendingTarget();
+    } else {
+      location.hash = hash;
+    }
+  }
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && searchOpen) { e.preventDefault(); closeSearch(); }
+  });
+
+  document.addEventListener("click", function (e) {
+    const root = document.getElementById("search-root");
+    if (!root || !searchOpen || !root.contains(e.target)) return;
+    if (e.target.closest("#search-cancel")) { closeSearch(); return; }
+    if (e.target.closest("#search-clear")) {
+      searchQuery = "";
+      const input = document.getElementById("search-input");
+      if (input) { input.value = ""; input.focus(); }
+      renderSearchResults();
+      return;
+    }
+    const chip = e.target.closest("[data-chip]");
+    if (chip) {
+      searchQuery = chip.getAttribute("data-chip");
+      const input = document.getElementById("search-input");
+      if (input) input.value = searchQuery;
+      renderSearchResults();
+      return;
+    }
+    const hitEl = e.target.closest("[data-hit]");
+    if (hitEl) {
+      const key = hitEl.getAttribute("data-hit");
+      if (key.indexOf("car:") === 0) openSearchHit({ kind: "car", carId: key.slice(4) });
+      else if (searchHits[Number(key)]) openSearchHit(searchHits[Number(key)]);
+    }
+  });
+  // ---------- End search ----------
+
+  function searchButton() {
+    return '<button class="icon-btn search-btn" type="button" data-action="open-search" aria-label="Search" title="Search">' + ICONS.search + "</button>";
+  }
 
   db = load();
   applyTheme();
